@@ -22,3 +22,26 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-10px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(380px) translateX(18px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-snow {
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}

@@ -2,6 +2,7 @@ import React from "react";
 import TopHeader from "./components/TopHeader";
 import SearchAndCategories from "./components/SearchAndCategories";
 import BusinessAndStories from "./components/BusinessAndStories";
+import BuyWithDelivery from "./components/BuyWithDelivery";
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
       <TopHeader />
       <SearchAndCategories />
       <BusinessAndStories />
+      <BuyWithDelivery />
     </div>
   );
 }
