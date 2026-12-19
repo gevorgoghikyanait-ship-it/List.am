@@ -15,12 +15,30 @@ const ArmenianFlag = () => (
   </svg>
 );
 
-export default function Header() {
+const BasketIcon = () => (
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M5 11l4-7" />
+    <path d="M19 11l-4-7" />
+    <path d="M2 11h20" />
+    <path d="M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+  </svg>
+);
+
+export default function TopHeader() {
   return (
-    <header className="w-full bg-[#121318] text-white">
-      <div className="w-full border-b border-white/5">
+    <header className="w-full">
+      {/* 1. Վերևի սև բարակ գիծ (Top Bar) */}
+      <div className="w-full bg-[#121318] text-white border-b border-white/5">
         <div className="max-w-[1280px] mx-auto px-4 h-[42px] flex items-center justify-between text-[13px] font-medium">
-          
           <div className="flex items-center gap-6 md:ml-[260px]">
             <a
               href="#create-shop"
@@ -28,21 +46,18 @@ export default function Header() {
             >
               Ստեղծել Ձեր խանութը
             </a>
-
             <a
               href="#verification"
               className="text-white/95 hover:text-white transition-colors"
             >
               Նույնականացում
             </a>
-
             <a
               href="#delivery"
               className="text-white/95 hover:text-white transition-colors"
             >
               List Առաքում
             </a>
-
             <a
               href="#ads"
               className="flex items-center gap-2 text-white/95 hover:text-white transition-colors"
@@ -61,14 +76,12 @@ export default function Header() {
             >
               Տեղեկանք
             </a>
-
             <a
               href="#contact"
               className="text-white/95 hover:text-white transition-colors"
             >
               Հետադարձ կապ
             </a>
-
             <button
               type="button"
               aria-label="Լեզու"
@@ -76,6 +89,51 @@ export default function Header() {
             >
               <ArmenianFlag />
             </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full bg-white border-b border-gray-100">
+        <div className="max-w-[1280px] mx-auto px-4 h-[72px] flex items-center justify-between">
+          
+<a href="/" className="flex items-center gap-0 group relative">
+  <div className="relative -mt-3 z-10">
+    <img
+      src="https://www.list.am/img/redesign/icons/christmas/logo_ornament.svg?v=2"
+      alt="List.am ornament"
+      className="w-[46px] h-auto animate-ornament select-none"
+    />
+  </div>
+  <img
+    src="https://www.list.am/img/redesign/icons/christmas/logo_wordmark.svg"
+    alt="List.am"
+    className="h-[34px] w-auto select-none -ml-1"
+  />
+</a>
+
+
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              aria-label="Զամբյուղ"
+              className="text-[#1f2937] hover:text-[#0073f7] transition-colors cursor-pointer p-1"
+            >
+              <BasketIcon />
+            </button>
+
+            <a
+              href="#login"
+              className="px-6 py-2 rounded-full border border-[#0073f7] text-[#0073f7] hover:bg-[#0073f7]/5 transition-colors text-[14px] font-medium leading-none flex items-center justify-center h-[40px]"
+            >
+              Մուտք
+            </a>
+
+            <a
+              href="#add"
+              className="px-6 py-2 rounded-full bg-[#0073f7] hover:bg-[#0061d5] transition-colors text-white text-[14px] font-medium leading-none flex items-center justify-center h-[40px]"
+            >
+              Տեղադրել հայտարարություն
+            </a>
           </div>
 
         </div>

@@ -1,1 +1,16 @@
+
 @import "tailwindcss";
+
+@keyframes ornament-swing {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.animate-ornament {
+  transform-origin: top center;
+  animation: ornament-swing 3.5s ease-in-out infinite;
+}
