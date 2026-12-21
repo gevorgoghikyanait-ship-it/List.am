@@ -45,3 +45,28 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+@keyframes global-snow-fall {
+  0% {
+    transform: translateY(-20px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(50vh) translateX(22px) rotate(90deg);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-15px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-global-snow {
+  animation-name: global-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
