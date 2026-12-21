@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { useFavoritesStore } from "./useFavoritesStore";
 
 const ArmenianFlag = () => (
   <svg
@@ -33,7 +35,24 @@ const BasketIcon = () => (
   </svg>
 );
 
+const HeartIcon = () => (
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  </svg>
+);
+
 export default function TopHeader() {
+  const favoritesCount = useFavoritesStore((state) => state.favorites.length);
+
   return (
     <header className="w-full">
       {/* 1. Վերևի սև բարակ գիծ (Top Bar) */}
@@ -95,24 +114,36 @@ export default function TopHeader() {
 
       <div className="w-full bg-white border-b border-gray-100">
         <div className="max-w-[1280px] mx-auto px-4 h-[72px] flex items-center justify-between">
-          
-<a href="/" className="flex items-center gap-0 group relative">
-  <div className="relative -mt-3 z-10">
-    <img
-      src="https://www.list.am/img/redesign/icons/christmas/logo_ornament.svg?v=2"
-      alt="List.am ornament"
-      className="w-[46px] h-auto animate-ornament select-none"
-    />
-  </div>
-  <img
-    src="https://www.list.am/img/redesign/icons/christmas/logo_wordmark.svg"
-    alt="List.am"
-    className="h-[34px] w-auto select-none -ml-1"
-  />
-</a>
-
+          <Link to="/" className="flex items-center gap-0 group relative">
+            <div className="relative -mt-3 z-10">
+              <img
+                src="https://www.list.am/img/redesign/icons/christmas/logo_ornament.svg?v=2"
+                alt="List.am ornament"
+                className="w-[46px] h-auto animate-ornament select-none"
+              />
+            </div>
+            <img
+              src="https://www.list.am/img/redesign/icons/christmas/logo_wordmark.svg"
+              alt="List.am"
+              className="h-[34px] w-auto select-none -ml-1"
+            />
+          </Link>
 
           <div className="flex items-center gap-4">
+            <Link
+              to="/favorites"
+              aria-label="Նախընտրածներ"
+              title="Նախընտրածներ"
+              className="relative text-[#1f2937] hover:text-[#ef4444] transition-colors cursor-pointer p-1"
+            >
+              <HeartIcon />
+              {favoritesCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 bg-[#ef4444] text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center leading-none">
+                  {favoritesCount}
+                </span>
+              )}
+            </Link>
+
             <button
               type="button"
               aria-label="Զամբյուղ"
@@ -135,7 +166,6 @@ export default function TopHeader() {
               Տեղադրել հայտարարություն
             </a>
           </div>
-
         </div>
       </div>
     </header>
