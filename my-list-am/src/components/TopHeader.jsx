@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useFavoritesStore } from "./useFavoritesStore";
+import { useVerificationStore } from "./useVerificationStore";
 
 const ArmenianFlag = () => (
   <svg
@@ -52,6 +53,7 @@ const HeartIcon = () => (
 
 export default function TopHeader() {
   const favoritesCount = useFavoritesStore((state) => state.favorites.length);
+  const verificationStatus = useVerificationStore((state) => state.status);
 
   return (
     <header className="w-full">
@@ -65,12 +67,15 @@ export default function TopHeader() {
             >
               Ստեղծել Ձեր խանութը
             </a>
-            <a
-              href="#verification"
-              className="text-white/95 hover:text-white transition-colors"
+            <Link
+              to="/verification"
+              className="text-white/95 hover:text-white transition-colors flex items-center gap-1.5"
             >
-              Նույնականացում
-            </a>
+              <span>Նույնականացում</span>
+              {verificationStatus === "verified" && (
+                <span className="w-2 h-2 rounded-full bg-emerald-400" title="Նույնականացված է" />
+              )}
+            </Link>
             <a
               href="#delivery"
               className="text-white/95 hover:text-white transition-colors"

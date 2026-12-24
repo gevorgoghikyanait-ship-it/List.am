@@ -8,6 +8,7 @@ import MileageCars from "./components/MileageCars";
 import Footer from "./components/Footer";
 import GlobalSnow from "./components/GlobalSnow";
 import FavoritesPage from "./components/FavoritesPage";
+import VerificationPage from "./components/VerificationPage";
 
 function HomePage() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
+            <Route path="/verification" element={<VerificationPage />} />
           </Routes>
         </main>
 
