@@ -57,7 +57,6 @@ export default function TopHeader() {
 
   return (
     <header className="w-full">
-      {/* 1. Վերևի սև բարակ գիծ (Top Bar) */}
       <div className="w-full bg-[#121318] text-white border-b border-white/5">
         <div className="max-w-[1280px] mx-auto px-4 h-[42px] flex items-center justify-between text-[13px] font-medium">
           <div className="flex items-center gap-6 md:ml-[260px]">
@@ -73,7 +72,10 @@ export default function TopHeader() {
             >
               <span>Նույնականացում</span>
               {verificationStatus === "verified" && (
-                <span className="w-2 h-2 rounded-full bg-emerald-400" title="Նույնականացված է" />
+                <span
+                  className="w-2 h-2 rounded-full bg-emerald-400"
+                  title="Նույնականացված է"
+                />
               )}
             </Link>
             <a
@@ -94,18 +96,18 @@ export default function TopHeader() {
           </div>
 
           <div className="flex items-center gap-6">
-            <a
-              href="#help"
+            <Link
+              to="/help"
               className="text-white/95 hover:text-white transition-colors"
             >
               Տեղեկանք
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              to="/help"
               className="text-white/95 hover:text-white transition-colors"
             >
               Հետադարձ կապ
-            </a>
+            </Link>
             <button
               type="button"
               aria-label="Լեզու"
@@ -157,12 +159,12 @@ export default function TopHeader() {
               <BasketIcon />
             </button>
 
-            <a
-              href="#login"
+            <Link
+              to="/verification"
               className="px-6 py-2 rounded-full border border-[#0073f7] text-[#0073f7] hover:bg-[#0073f7]/5 transition-colors text-[14px] font-medium leading-none flex items-center justify-center h-[40px]"
             >
               Մուտք
-            </a>
+            </Link>
 
             <a
               href="#add"

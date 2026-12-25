@@ -9,6 +9,7 @@ import Footer from "./components/Footer";
 import GlobalSnow from "./components/GlobalSnow";
 import FavoritesPage from "./components/FavoritesPage";
 import VerificationPage from "./components/VerificationPage";
+import HelpPage from "./components/HelpPage";
 
 function HomePage() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="/verification" element={<VerificationPage />} />
+            <Route path="/help" element={<HelpPage />} />
           </Routes>
         </main>
 

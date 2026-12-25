@@ -268,3 +268,28 @@ body {
     text-align: center !important;
   }
 }
+@media (max-width: 768px) {
+  .help-page {
+    padding: 20px 12px !important;
+  }
+
+  .help-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .help-title {
+    font-size: 20px !important;
+  }
+
+  .help-cards {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .help-search {
+    height: 42px !important;
+    font-size: 13.5px !important;
+  }
+}
